@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Reprise du titre exact du document -->
     <title>B0_M3_006_Le bon traitement de l'information</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,24 +14,63 @@
             --bleu-nuit: #0F172A;
             --bleu-fonce: #1E293B;
             --bleu-moyen: #334155;
-            --bleu-clair: #3b82f6;
-            --orange: #f97316;
-            --jaune: #eab308;
-            --rouge: #ef4444;
-            --vert: #22c55e;
+            --bleu-clair: #3b82f6; /* Pour les accents */
+            --orange: #f97316;    /* Pour les accents */
+            --jaune: #eab308;     /* Pour les accents et sticky */
+            --vert: #22c55e;      /* Pour les accents */
             --creme: #F3EFEA;
             --ecru: #E2E8F0;
+            --sticky-bg: #fef9c3; /* Jaune très clair */
+            --sticky-text: #713f12; /* Brun foncé */
         }
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bleu-nuit);
             color: var(--ecru);
         }
+        /* Style pour le titre avec dégradé */
+        .gradient-title {
+            background: linear-gradient(to right, var(--bleu-clair), var(--orange), var(--jaune));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding-bottom: 0.25rem; /* Espace sous le dégradé */
+            border-bottom: 2px solid var(--bleu-moyen); /* Ligne subtile sous le titre */
+            display: inline-block; /* Pour que la bordure s'ajuste */
+        }
+         /* Style Sticky Note */
+        .sticky-note {
+            background-color: var(--sticky-bg);
+            color: var(--sticky-text);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid #fde047; /* Bordure jaune */
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            transform: rotate(-1deg); /* Rotation légère */
+        }
+        .sticky-note h2 {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed var(--sticky-text);
+            padding-bottom: 0.5rem;
+            color: var(--orange); /* Couleur pour le titre du sticky */
+        }
+        .sticky-note ul {
+            list-style-type: '📌 '; /* Punaise */
+            padding-left: 1.5rem;
+        }
+         .sticky-note li {
+            margin-bottom: 0.5rem;
+        }
+
         .infographic-card {
             background-color: var(--bleu-fonce);
             border: 1px solid var(--bleu-moyen);
             border-radius: 1.5rem;
             transition: all 0.3s ease-in-out;
+            margin-bottom: 1.5rem; /* Espace entre les cartes */
         }
         .infographic-header {
             cursor: pointer;
@@ -60,30 +100,32 @@
         }
         .rule-title {
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+            margin-bottom: 0.75rem; /* Plus d'espace */
+            font-size: 1.15rem; /* Légèrement plus grand */
+            border-bottom: 1px solid var(--bleu-moyen); /* Soulignement subtil */
+            padding-bottom: 0.5rem;
         }
         .rule-box {
             background-color: var(--bleu-nuit);
             padding: 1.25rem;
             border-radius: 1rem;
             margin-top: 1rem;
-            border-left: 4px solid;
+            border-left: 5px solid; /* Bordure plus épaisse */
         }
+        /* Couleurs pour les bordures et textes des sections */
         .border-blue { border-color: var(--bleu-clair); }
         .text-blue { color: var(--bleu-clair); }
         .border-orange { border-color: var(--orange); }
         .text-orange { color: var(--orange); }
-        .border-yellow { border-color: var(--jaune); }
-        .text-yellow { color: var(--jaune); }
-        .border-red { border-color: var(--rouge); }
-        .text-red { color: var(--rouge); }
         .border-vert { border-color: var(--vert); }
         .text-vert { color: var(--vert); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
 
+        /* Style des onglets (interprétation de "ongles civiques") */
         .interactive-tab {
             display: inline-block;
-            padding: 0.5rem 1.25rem;
+            padding: 0.6rem 1.3rem; /* Légèrement plus grand */
             border-radius: 9999px;
             cursor: pointer;
             transition: all 0.2s;
@@ -91,20 +133,23 @@
             background-color: var(--bleu-moyen);
             color: #cbd5e1;
             border: 1px solid var(--bleu-moyen);
+            margin-right: 0.5rem; /* Espace entre onglets */
         }
         .interactive-tab:hover {
             background-color: #475569;
+            transform: translateY(-2px); /* Effet de survol */
         }
         .interactive-tab.active {
             color: white;
-            border-color: currentColor;
+            border-color: currentColor; /* Bordure de la couleur active */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Ombre légère */
         }
         .tab-panel {
             display: none;
             margin-top: 1.5rem;
             animation: fadeIn 0.5s;
         }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .tab-panel.active {
             display: block;
         }
@@ -113,59 +158,69 @@
             padding: 1.25rem;
             border-radius: 0.75rem;
             margin-bottom: 1rem;
+            border: 1px solid var(--bleu-moyen);
         }
         .quiz-options label {
             display: block;
             background-color: var(--bleu-fonce);
-            padding: 0.75rem;
+            padding: 0.75rem 1rem;
             border-radius: 0.5rem;
             margin-top: 0.5rem;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: border-color 0.2s;
+            border: 2px solid var(--bleu-fonce); /* Bordure initiale */
+            transition: border-color 0.2s, background-color 0.2s;
         }
         .quiz-options label:hover {
             border-color: #475569;
+            background-color: var(--bleu-moyen);
         }
         .quiz-feedback {
             margin-top: 0.75rem;
-            padding: 0.5rem;
+            padding: 0.75rem; /* Plus de padding */
             border-radius: 0.5rem;
             font-size: 0.9rem;
             font-weight: bold;
             display: none;
         }
-        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
-        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        .feedback-correct { background-color: rgba(34, 197, 94, 0.1); border-left: 4px solid var(--vert); color: var(--vert); display: block; }
+        .feedback-incorrect { background-color: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--rouge); color: var(--rouge); display: block; }
         
         .action-button {
             color: white;
             font-weight: bold;
-            padding: 0.75rem 1.5rem;
+            padding: 0.8rem 1.6rem; /* Boutons plus grands */
             border-radius: 0.75rem;
             border: none;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, transform 0.1s;
         }
+         .action-button:hover {
+             transform: scale(1.03); /* Effet au survol */
+         }
         textarea.atelier-input {
              width: 100%;
-             min-height: 120px;
+             min-height: 150px;
              background-color: var(--bleu-moyen);
              border: 1px solid #475569;
              border-radius: 0.5rem;
-             padding: 0.75rem;
+             padding: 1rem; /* Plus de padding */
              color: var(--creme);
+             resize: vertical; /* Permet redimensionnement vertical */
         }
+        /* Style pour la matrice Eisenhower */
         .eisenhower-matrix {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 1rem;
+            gap: 1.5rem; /* Plus d'espace */
+            margin-top: 1.5rem;
         }
         .eisenhower-quadrant {
-            padding: 1rem;
-            border-radius: 0.75rem;
+            padding: 1.5rem; /* Plus de padding */
+            border-radius: 1rem; /* Bords plus arrondis */
+            border: 1px solid var(--bleu-moyen);
         }
+         .eisenhower-quadrant h4 { margin-bottom: 0.75rem; font-size: 1.1rem;}
+         .eisenhower-quadrant p { line-height: 1.6; }
     </style>
 </head>
 <body class="antialiased">
@@ -173,9 +228,22 @@
     <div class="container mx-auto p-4 md:p-8 max-w-5xl">
 
         <header class="text-center mb-12">
-            <h1 class="text-3xl md:text-4xl font-bold text-white">Guide de Maîtrise : Le Bon Traitement de l'Information</h1>
-            <p class="text-lg text-slate-400 mt-2">Devenez un expert de la collecte à l'archivage de l'information stratégique.</p>
+             <!-- Titre exact du document avec dégradé -->
+            <h1 class="text-3xl md:text-4xl font-bold gradient-title">B0_M3_006_Le bon traitement de l'information</h1>
+            <p class="text-lg text-slate-400 mt-4">Votre guide avancé pour transformer le flot d'informations en avantage stratégique.</p>
         </header>
+
+         <!-- Section Sticky Note -->
+        <div class="sticky-note">
+             <h2>📌 Les 5 Étapes Clés de la Maîtrise</h2>
+             <ul>
+                 <li><strong>Recueillir Pertinemment :</strong> Écoute active, prise de notes ciblée, tri initial.</li>
+                 <li><strong>Vérifier Rigoureusement :</strong> Identifier, croiser et actualiser les sources. Devenir un "détective" de l'info.</li>
+                 <li><strong>Prioriser Stratégiquement :</strong> Distinguer l'urgent de l'important (Matrice Eisenhower).</li>
+                 <li><strong>Transmettre Efficacement :</strong> Choisir le bon canal, le bon moment, le bon destinataire et la bonne forme.</li>
+                 <li><strong>Classer Intelligemment :</strong> Créer une mémoire organisée et accessible (plan de classement, archivage).</li>
+             </ul>
+        </div>
 
         <div class="space-y-6">
 
@@ -184,49 +252,48 @@
                 <div class="infographic-header" onclick="toggleSection(this)">
                     <div class="flex items-center space-x-4">
                         <div class="text-3xl">📥</div>
-                        <h2 class="text-xl font-semibold text-blue-400">Étape 1 : Recueillir et Vérifier l'Information</h2>
+                        <h2 class="text-xl font-semibold text-blue-400">Étape 1 : Collecte Ciblée et Vérification Approfondie</h2>
                     </div>
                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                 <div class="infographic-content">
-                    <div class="mt-4 space-x-2">
-                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'collecte-strategie')">Collecte Pertinente</button>
-                        <button class="interactive-tab" onclick="showPanel(event, 'collecte-verif')">L'Art de la Vérification</button>
-                        <button class="interactive-tab" onclick="showPanel(event, 'collecte-quiz')">Quiz Pratique</button>
+                     <!-- Onglets pour la navigation interne -->
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'collecte-strategie')">Stratégies de Collecte</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'collecte-verif')">Techniques de Vérification</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'collecte-atelier')">Atelier Pratique</button>
                     </div>
 
                     <div id="collecte-strategie" class="tab-panel active">
                         <div class="rule-box border-blue">
-                            <h3 class="rule-title text-blue-300">De l'Écoute Active à la Note Efficace</h3>
-                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
-                                <li><strong>Écoute Active :</strong> Ce n'est pas juste entendre, c'est comprendre. Posez des questions ouvertes (Comment ? Pourquoi ?), reformulez ("Si je comprends bien...") pour valider votre compréhension et éviter les malentendus.</li>
-                                <li><strong>Prise de notes :</strong> Oubliez la retranscription. Ciblez les informations clés : dates, montants, décisions, actions. Utilisez des abréviations et une structure claire pour capturer l'essentiel.</li>
-                                <li><strong>Tri à la source :</strong> Dès la réception, posez-vous la question : "Cette information est-elle essentielle pour ma mission, utile pour plus tard, ou accessoire ?". Ce premier filtre est un gain de temps énorme.</li>
+                            <h3 class="rule-title text-blue-300">De l'Écoute Active à la Synthèse Immédiate</h3>
+                            <p class="text-slate-300">Ne soyez plus une éponge, devenez un filtre intelligent dès la réception de l'information.</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-3 mt-3">
+                                <li><strong>Écoute Active + :</strong> Concentrez-vous (éliminez les distractions), posez des questions ouvertes pour creuser ("Pouvez-vous préciser ce point ?"), reformulez pour confirmer ("Donc, si je résume..."). Identifiez non seulement les faits, mais aussi les <span class="font-semibold">intentions</span> et les <span class="font-semibold">besoins</span> cachés.</li>
+                                <li><strong>Prise de Notes Stratégique :</strong> Utilisez une trame pré-définie (voir guide Compte-Rendu). Notez les <span class="font-semibold">décisions</span>, les <span class="font-semibold">actions</span> (avec Qui/Quoi/Quand), les <span class="font-semibold">chiffres clés</span>, les <span class="font-semibold">sources</span> mentionnées. Utilisez mots-clés, abréviations et symboles.</li>
+                                <li><strong>Tri Instantané (Filtre Mental) :</strong> Pour chaque information reçue, demandez-vous : <strong>1. Essentiel ?</strong> (Impact direct sur mon travail/objectifs) <strong>2. Urgent ?</strong> (Date limite proche ?) <strong>3. Actionnable par moi ?</strong> (Ou à déléguer/transmettre ?). Ce tri rapide évite l'accumulation.</li>
                             </ul>
                         </div>
                     </div>
 
                     <div id="collecte-verif" class="tab-panel">
-                         <p class="text-slate-300">Une information non vérifiée est une potentielle erreur. Développez des réflexes de détective.</p>
+                         <p class="text-slate-300">Dans un monde de "fake news" et d'informations volatiles, la vérification est votre bouclier.</p>
                         <div class="rule-box border-blue">
-                            <h3 class="rule-title text-blue-300">Les 3 Piliers de la Fiabilité</h3>
-                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
-                                <li><strong>Identifier les sources :</strong> Faites la distinction entre les sources internes (RH, contrats) et externes (sites officiels comme l'URSSAF, Legifrance). Méfiez-vous des sources non officielles (forums, articles généralistes).</li>
-                                <li><strong>Croiser les informations :</strong> Une information cruciale doit être confirmée par au moins deux sources fiables. Un chiffre donné à l'oral doit être validé par un écrit.</li>
-                                <li><strong>Vérifier la fraîcheur :</strong> En paie ou en droit, une information datant de l'année dernière peut être obsolète. Vérifiez toujours la date de publication. Le Bulletin Officiel de la Sécurité Sociale (BOSS) est une excellente source pour les mises à jour.</li>
+                            <h3 class="rule-title text-blue-300">Le Triptyque de la Fiabilité : Source - Fraîcheur - Corroboration</h3>
+                            <ul class="list-disc list-inside text-slate-300 space-y-3 mt-3">
+                                <li><strong>Qualification des Sources :</strong> Hiérarchisez vos sources. <span class="font-semibold">Niveau 1 (Fiabilité max) :</span> Documents officiels (lois, décrets, circulaires URSSAF, BOSS), experts reconnus, documentation interne validée. <span class="font-semibold">Niveau 2 (Bonne fiabilité) :</span> Articles de presse spécialisée réputée, collègues experts. <span class="font-semibold">Niveau 3 (À vérifier systématiquement) :</span> Echanges oraux informels, forums, articles généralistes.</li>
+                                <li><strong>Validation de la Fraîcheur :</strong> Vérifiez systématiquement la <span class="font-semibold">date de publication</span> ou de mise à jour. Une information juridique ou sociale vieille de 6 mois peut être caduque. Mettez en place une veille active (newsletters spécialisées, alertes Google...).</li>
+                                <li><strong>Principe de Corroboration :</strong> Une information critique ou surprenante DOIT être confirmée par <span class="font-semibold">au moins une autre source fiable</span> de Niveau 1 ou 2. Ne vous fiez jamais à une seule source, surtout si elle est de Niveau 3.</li>
                             </ul>
                         </div>
                     </div>
                     
-                    <div id="collecte-quiz" class="tab-panel">
-                         <div class="quiz-question">
-                            <p>1. Un collègue vous informe oralement d'un nouveau taux de cotisation. Quelle est la première chose à faire ?</p>
-                            <div class="quiz-options">
-                                <label><input type="radio" name="q1-collecte" value="a"> L'appliquer immédiatement pour gagner du temps.</label>
-                                <label><input type="radio" name="q1-collecte" value="b"> Le remercier et chercher une confirmation sur une source officielle (site de l'URSSAF, circulaire...).</label>
-                            </div><div class="quiz-feedback"></div>
-                        </div>
-                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-collecte', 'answer': 'b'}])">Vérifier</button>
+                    <div id="collecte-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Analyse Critique d'une Information</h3>
+                        <p class="text-slate-400 text-sm">Vous lisez sur un forum non officiel qu'une nouvelle exonération de charges s'applique aux PME dès le mois prochain. Décrivez votre processus de vérification étape par étape.</p>
+                        <textarea id="atelier-collecte" class="atelier-input mt-4" placeholder="Vos étapes de vérification ici..."></textarea>
+                        <button class="action-button mt-4 bg-blue-500 hover:bg-blue-400" onclick="checkCollecteAtelier()">Voir un exemple de démarche</button>
+                        <div id="collecte-feedback" class="quiz-feedback mt-2"></div>
                     </div>
                 </div>
             </div>
@@ -236,55 +303,72 @@
                 <div class="infographic-header" onclick="toggleSection(this)">
                     <div class="flex items-center space-x-4">
                         <div class="text-3xl">🚦</div>
-                        <h2 class="text-xl font-semibold text-orange-400">Étape 2 : Prioriser Pour Agir Efficacement</h2>
+                        <h2 class="text-xl font-semibold text-orange-400">Étape 2 : Priorisation Stratégique (Matrice Eisenhower+)</h2>
                     </div>
                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                 <div class="infographic-content">
-                     <div class="mt-4 space-x-2">
-                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'prio-matrice')">La Matrice d'Eisenhower</button>
-                        <button class="interactive-tab" onclick="showPanel(event, 'prio-atelier')">Atelier de Priorisation</button>
+                     <div class="mt-4 flex flex-wrap gap-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'prio-matrice')">La Matrice Eisenhower Détaillée</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'prio-atelier')">Atelier de Priorisation Avancé</button>
                     </div>
                     
                     <div id="prio-matrice" class="tab-panel active">
-                        <p class="text-slate-300">Ne confondez plus urgent et important. Cet outil simple va révolutionner votre gestion du temps.</p>
+                        <p class="text-slate-300">Allez plus loin que la simple classification. Intégrez l'impact et l'effort.</p>
+                         <div class="rule-box border-orange mt-4">
+                            <h3 class="rule-title text-orange-300">Au-delà d'Urgent/Important : L'Impact et l'Effort</h3>
+                            <p class="text-slate-300">Pour affiner votre priorisation, ajoutez deux dimensions :</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Impact :</strong> Quel est le bénéfice (ou le coût évité) si cette tâche est réalisée ? (Faible / Moyen / Fort)</li>
+                                <li><strong>Effort :</strong> Combien de temps/ressources cette tâche demande-t-elle ? (Faible / Moyen / Fort)</li>
+                            </ul>
+                            <p class="text-slate-300 mt-2"><strong>Stratégie :</strong> Concentrez-vous sur les tâches à <span class="font-semibold">Fort Impact</span> et <span class="font-semibold">Faible Effort</span> ("Quick Wins"). Planifiez celles à Fort Impact / Fort Effort. Déléguez ou simplifiez celles à Faible Impact.</p>
+                        </div>
+                        <h4 class="font-semibold text-xl mt-6 mb-2 text-slate-300">Matrice d'Eisenhower :</h4>
                         <div class="eisenhower-matrix">
-                            <div class="eisenhower-quadrant bg-red-900/50">
+                            <div class="eisenhower-quadrant bg-red-900/50 border-l-4 border-red-500">
                                 <h4 class="font-bold text-red-400">🔥 Urgent et Important</h4>
-                                <p class="text-sm text-slate-300">À FAIRE IMMÉDIATEMENT.<br/>Ex: Corriger une erreur sur un bulletin de paie avant envoi.</p>
+                                <p class="text-sm text-slate-300"><strong>Action : FAIRE IMMÉDIATEMENT.</strong><br/>Ex: Gérer une DSN bloquante, corriger une erreur de paie signalée par un salarié avant virement.</p>
                             </div>
-                            <div class="eisenhower-quadrant bg-yellow-900/50">
+                            <div class="eisenhower-quadrant bg-yellow-900/50 border-l-4 border-yellow-500">
                                 <h4 class="font-bold text-yellow-400">🗓️ Important mais non Urgent</h4>
-                                <p class="text-sm text-slate-300">À PLANIFIER.<br/>Ex: Suivre une formation sur la nouvelle loi de finances.</p>
+                                <p class="text-sm text-slate-300"><strong>Action : PLANIFIER.</strong><br/>Ex: Préparer la clôture de paie du mois prochain, mettre à jour une procédure interne, suivre une formation.</p>
                             </div>
-                             <div class="eisenhower-quadrant bg-blue-900/50">
-                                <h4 class="font-bold text-blue-400">Delegable Urgent mais non Important</h4>
-                                <p class="text-sm text-slate-300">À DÉLÉGUER (si possible).<br/>Ex: Répondre à une question dont la réponse est dans la FAQ interne.</p>
+                             <div class="eisenhower-quadrant bg-blue-900/50 border-l-4 border-blue-500">
+                                <h4 class="font-bold text-blue-400">💨 Urgent mais non Important</h4>
+                                <p class="text-sm text-slate-300"><strong>Action : DÉLÉGUER ou MINIMISER.</strong><br/>Ex: Répondre à une demande d'info déjà documentée, assister à une réunion non essentielle.</p>
                             </div>
-                            <div class="eisenhower-quadrant bg-gray-800/50">
+                            <div class="eisenhower-quadrant bg-gray-800/50 border-l-4 border-gray-600">
                                 <h4 class="font-bold text-gray-500">🗑️ Ni Urgent, ni Important</h4>
-                                <p class="text-sm text-slate-300">À ÉLIMINER OU REPORTER.<br/>Ex: Lire une newsletter généraliste sans lien avec vos missions.</p>
+                                <p class="text-sm text-slate-300"><strong>Action : ÉLIMINER ou REPORTER INDÉFINIMENT.</strong><br/>Ex: Lire des e-mails promotionnels non sollicités, perfectionner un détail mineur.</p>
                             </div>
                         </div>
                     </div>
                     <div id="prio-atelier" class="tab-panel">
-                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Classez ces tâches de paie</h3>
-                        <p class="text-slate-400 text-sm">Pour chaque tâche, décidez si vous devez la FAIRE, la PLANIFIER, la DÉLÉGUER ou l'ÉLIMINER.</p>
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Cas Pratique de Priorisation</h3>
+                        <p class="text-slate-400 text-sm">Vous recevez ces 3 informations un lundi matin. Classez-les selon Eisenhower et justifiez.</p>
                         <div class="quiz-question">
-                            <p>1. Un salarié vous appelle : son salaire n'a pas été viré. C'est le jour de paie.</p>
+                            <p>1. E-mail de l'URSSAF : Contrôle imminent annoncé pour dans 3 semaines.</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q1-prio" value="a"> FAIRE</label>
-                                <label><input type="radio" name="q1-prio" value="b"> PLANIFIER</label>
+                                <label><input type="radio" name="q1-prio" value="a"> Urgent/Important (Faire)</label>
+                                <label><input type="radio" name="q1-prio" value="b"> Important/Non Urgent (Planifier)</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Collègue : "Peux-tu me montrer comment utiliser la fonction X du logiciel de paie quand tu as 5 min ?"</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-prio" value="a"> Important/Non Urgent (Planifier)</label>
+                                <label><input type="radio" name="q2-prio" value="b"> Urgent/Non Important (Déléguer/Minimiser)</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
                         <div class="quiz-question">
-                            <p>2. Mettre à jour la documentation interne sur les congés payés suite à un changement mineur.</p>
+                            <p>3. Notification : Mise à jour mineure de l'interface d'un outil secondaire.</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q2-prio" value="a"> FAIRE</label>
-                                <label><input type="radio" name="q2-prio" value="b"> PLANIFIER</label>
+                                <label><input type="radio" name="q3-prio" value="a"> Ni Urgent/Ni Important (Éliminer/Reporter)</label>
+                                <label><input type="radio" name="q3-prio" value="b"> Important/Non Urgent (Planifier)</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
-                        <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-prio', 'answer': 'a'}, {'name': 'q2-prio', 'answer': 'b'}])">Vérifier</button>
+                        <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-prio', 'answer': 'b'}, {'name': 'q2-prio', 'answer': 'b'}, {'name': 'q3-prio', 'answer': 'a'}])">Vérifier</button>
                     </div>
                 </div>
             </div>
@@ -294,83 +378,117 @@
                  <div class="infographic-header" onclick="toggleSection(this)">
                     <div class="flex items-center space-x-4">
                         <div class="text-3xl">📂</div>
-                        <h2 class="text-xl font-semibold text-vert-400">Étape 3 : Transmettre et Classer Durablement</h2>
+                        <h2 class="text-xl font-semibold text-vert-400">Étape 3 : Transmission Maîtrisée et Classement Pérenne</h2>
                     </div>
                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                  <div class="infographic-content">
-                     <div class="mt-4 space-x-2">
-                        <button class="interactive-tab active" style="background-color: var(--vert); border-color: var(--vert);" onclick="showPanel(event, 'trans-def')">La Diffusion Efficace</button>
-                        <button class="interactive-tab" onclick="showPanel(event, 'trans-atelier')">Atelier : Plan de Classement</button>
+                     <div class="mt-4 flex flex-wrap gap-2">
+                        <button class="interactive-tab active" style="background-color: var(--vert); border-color: var(--vert);" onclick="showPanel(event, 'trans-def')">Stratégies de Diffusion</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'trans-class')">Principes de Classement</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'trans-atelier')">Atelier : Choix du Canal</button>
                     </div>
                     <div id="trans-def" class="tab-panel active">
                          <div class="rule-box border-vert">
-                            <h3 class="rule-title text-vert-300">Adapter le message et le canal</h3>
-                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
-                               <li><strong>À la bonne personne :</strong> Ne mettez pas toute l'entreprise en copie d'un e-mail qui ne concerne que le service compta. Ciblez vos destinataires.</li>
-                               <li><strong>Au bon moment :</strong> N'envoyez pas une information cruciale pour la paie le dernier jour à 17h. Anticipez !</li>
-                               <li><strong>Sous la bonne forme :</strong> Une information complexe nécessite un écrit détaillé (e-mail, note). Une clarification rapide peut se faire par chat ou téléphone (avec une confirmation écrite si nécessaire).</li>
+                            <h3 class="rule-title text-vert-300">Diffuser avec Impact : Les 4 Bons</h3>
+                            <ul class="list-disc list-inside text-slate-300 space-y-3 mt-3">
+                               <li><strong>Bon Destinataire :</strong> Ciblez précisément. Une info sur les cadres ne concerne pas les ouvriers. Utilisez des listes de diffusion.</li>
+                               <li><strong>Bon Moment :</strong> Anticipez les échéances. Communiquez les changements bien avant leur application. Évitez les "bombes" de dernière minute.</li>
+                               <li><strong>Bonne Forme (Canal) :</strong>
+                                    <ul class="list-['-_'] list-inside ml-4">
+                                        <li><span class="font-semibold">Urgent & Simple :</span> Chat, Téléphone (avec trace écrite si nécessaire).</li>
+                                        <li><span class="font-semibold">Important & Détaillé :</span> E-mail structuré, Note interne.</li>
+                                        <li><span class="font-semibold">Complexe & Stratégique :</span> Réunion (avec support écrit et CR).</li>
+                                        <li><span class="font-semibold">Information Générale :</span> Intranet, Affichage.</li>
+                                    </ul>
+                                </li>
+                               <li><strong>Bon Contenu :</strong> Soyez clair, concis, précis. Utilisez le <span class="font-semibold">langage adapté</span> à votre cible (technique vs vulgarisé). Mettez en avant l'action attendue si besoin.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="trans-class" class="tab-panel">
+                        <div class="rule-box border-vert">
+                            <h3 class="rule-title text-vert-300">Construire la Mémoire de l'Entreprise</h3>
+                            <p class="text-slate-300">Un bon classement n'est pas une contrainte, c'est un gain de temps et une sécurité.</p>
+                             <ul class="list-disc list-inside text-slate-300 space-y-3 mt-3">
+                                <li><strong>Plan de Classement Logique :</strong> Définissez une arborescence claire et partagée (par thème, par année, par salarié...). Ex: <span class="font-mono text-sm">/Paie/2024/DSN/Mars</span>.</li>
+                                <li><strong>Nommage Cohérent des Fichiers :</strong> Utilisez une convention de nommage systématique. Ex: <span class="font-mono text-sm">YYYY-MM-DD_TypeDocument_Sujet_Version.ext</span> (2024-10-25_NoteService_HorairesHiver_V1.pdf).</li>
+                                <li><strong>Archivage vs. Classement Courant :</strong> Séparez les dossiers actifs des archives. Définissez des règles claires de durée de conservation (légales et internes).</li>
+                                <li><strong>Sécurité et Accès :</strong> Gérez les droits d'accès pour assurer la confidentialité (RGPD). Utilisez des outils sécurisés (serveurs internes, GED, SIRH).</li>
                             </ul>
                         </div>
                     </div>
                     <div id="trans-atelier" class="tab-panel">
-                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Créez une arborescence de classement</h3>
-                        <p class="text-slate-400 text-sm">Proposez une structure de dossiers simple et logique pour classer numériquement les documents de paie d'une entreprise.</p>
-                        <textarea id="atelier-classement" class="atelier-input mt-4" placeholder="Proposez votre arborescence de dossiers ici..."></textarea>
-                        <button class="action-button mt-4 bg-green-600 hover:bg-green-500" onclick="checkClassement()">Voir un exemple de correction</button>
-                        <div id="classement-feedback" class="quiz-feedback mt-2"></div>
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Quel canal pour quelle information ?</h3>
+                        <p class="text-slate-400 text-sm">Pour chaque situation, choisissez le canal de transmission le plus adapté et justifiez brièvement.</p>
+                         <div class="quiz-question">
+                            <p>1. Informer l'ensemble des salariés d'un changement d'horaires d'été.</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-trans" value="a"> E-mail à tous + Affichage + Note interne (peut-être Intranet)</label>
+                                <label><input type="radio" name="q1-trans" value="b"> Un simple appel téléphonique aux chefs de service.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Demander une pièce manquante à un salarié pour son dossier.</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-trans" value="a"> Une note de service.</label>
+                                <label><input type="radio" name="q2-trans" value="b"> Un e-mail personnalisé ou un appel rapide.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-green-600 hover:bg-green-500" onclick="checkQuiz(this, [{'name': 'q1-trans', 'answer': 'a'}, {'name': 'q2-trans', 'answer': 'b'}])">Vérifier</button>
                     </div>
                 </div>
             </div>
 
             <!-- Section 4: Quiz Final -->
-            <div class="infographic-card">
+            <!-- Correction: Ajout d'un ID unique pour cette carte -->
+            <div class="infographic-card" id="final-quiz-card">
                  <div class="infographic-header" onclick="toggleSection(this)">
                     <div class="flex items-center space-x-4">
                         <div class="text-3xl">🏆</div>
-                        <h2 class="text-xl font-semibold text-yellow-400">Quiz Final de Compétence</h2>
+                        <h2 class="text-xl font-semibold text-yellow-400">Quiz Final de Maîtrise du Traitement de l'Information</h2>
                     </div>
                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
                  <div class="infographic-content open" style="max-height: fit-content;">
-                    <p class="text-slate-300 pt-4">Vous avez exploré toutes les étapes. Validez maintenant votre expertise !</p>
+                    <p class="text-slate-300 pt-4">Vous avez exploré toutes les étapes. Testez votre expertise globale !</p>
                     <div class="tab-panel active">
                         <div class="quiz-question">
-                            <p>1. Face à un flot d'informations ("infobésité"), la première compétence à développer est :</p>
+                            <p>1. Laquelle de ces actions fait partie de l'écoute active ?</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q1-final" value="a"> La lecture rapide.</label>
-                                <label><input type="radio" name="q1-final" value="b"> Le tri et la priorisation.</label>
+                                <label><input type="radio" name="q1-final" value="a"> Préparer sa réponse pendant que l'autre parle.</label>
+                                <label><input type="radio" name="q1-final" value="b"> Reformuler ce que l'interlocuteur a dit pour confirmer la compréhension.</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
                         <div class="quiz-question">
-                            <p>2. Selon la matrice d'Eisenhower, une tâche "Importante mais non urgente" doit être :</p>
+                            <p>2. Une information trouvée sur un site gouvernemental (ex: URSSAF) est considérée comme une source de :</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q2-final" value="a"> Faite immédiatement.</label>
-                                <label><input type="radio" name="q2-final" value="b"> Planifiée.</label>
+                                <label><input type="radio" name="q2-final" value="a"> Niveau 1 (Fiabilité Maximale).</label>
+                                <label><input type="radio" name="q2-final" value="b"> Niveau 3 (À vérifier systématiquement).</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
                         <div class="quiz-question">
-                            <p>3. Pour transmettre une information complexe à un salarié non-expert, il faut :</p>
+                            <p>3. Classer une tâche comme "Urgente mais non importante" signifie qu'il faut idéalement :</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q3-final" value="a"> Utiliser un vocabulaire technique pour être précis.</label>
-                                <label><input type="radio" name="q3-final" value="b"> Vulgariser l'information et utiliser des exemples concrets.</label>
+                                <label><input type="radio" name="q3-final" value="a"> La faire avant tout le reste.</label>
+                                <label><input type="radio" name="q3-final" value="b"> La déléguer, l'automatiser ou minimiser le temps passé dessus.</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
                          <div class="quiz-question">
-                            <p>4. Le principal avantage d'un bon plan de classement est de :</p>
+                            <p>4. Pour annoncer une décision stratégique complexe impactant plusieurs services, le meilleur canal est :</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q4-final" value="a"> Libérer de l'espace sur le serveur.</label>
-                                <label><input type="radio" name="q4-final" value="b"> Assurer la traçabilité et l'accès rapide et sécurisé à l'information.</label>
+                                <label><input type="radio" name="q4-final" value="a"> Un e-mail envoyé à tous les salariés.</label>
+                                <label><input type="radio" name="q4-final" value="b"> Une réunion avec les responsables concernés, suivie d'un compte-rendu écrit et éventuellement d'une note d'information.</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
                         <div class="quiz-question">
-                            <p>5. La déperdition d'information (seulement 20% retenus) est principalement due à :</p>
+                            <p>5. L'avantage principal d'une convention de nommage de fichiers cohérente est de :</p>
                             <div class="quiz-options">
-                                <label><input type="radio" name="q5-final" value="a"> Une mauvaise mémoire des interlocuteurs.</label>
-                                <label><input type="radio" name="q5-final" value="b"> Un enchaînement de filtres entre ce que l'on pense, dit, ce qui est entendu, compris et retenu.</label>
+                                <label><input type="radio" name="q5-final" value="a"> Rendre les noms de fichiers plus jolis.</label>
+                                <label><input type="radio" name="q5-final" value="b"> Faciliter la recherche et l'identification rapide des documents par toute l'équipe.</label>
                             </div><div class="quiz-feedback"></div>
                         </div>
-                        <button class="action-button bg-yellow-600 hover:bg-yellow-500 mt-4" onclick="checkQuiz(this, [{'name': 'q1-final', 'answer': 'b'}, {'name': 'q2-final', 'answer': 'b'}, {'name': 'q3-final', 'answer': 'b'}, {'name': 'q4-final', 'answer': 'b'}, {'name': 'q5-final', 'answer': 'b'}])">Vérifier mes réponses</button>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500 mt-4" onclick="checkQuiz(this, [{'name': 'q1-final', 'answer': 'b'}, {'name': 'q2-final', 'answer': 'a'}, {'name': 'q3-final', 'answer': 'b'}, {'name': 'q4-final', 'answer': 'b'}, {'name': 'q5-final', 'answer': 'b'}])">Valider mon Expertise</button>
                     </div>
                 </div>
             </div>
@@ -386,18 +504,38 @@
         function toggleSection(headerElement) {
             const content = headerElement.nextElementSibling;
             const icon = headerElement.querySelector('.icon');
-            const isOpen = content.style.maxHeight;
-            document.querySelectorAll('.infographic-content').forEach(item => {
-                if (item !== content) {
-                    item.style.maxHeight = null;
-                    item.classList.remove('open');
-                    item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+            // Fermer les autres sections SAUF le quiz final
+             document.querySelectorAll('.infographic-content.open').forEach(openContent => {
+                 // Correction: Vérifier l'ID de la carte parente
+                if (openContent !== content && openContent.closest('.infographic-card').id !== 'final-quiz-card') {
+                    openContent.style.maxHeight = null;
+                    openContent.classList.remove('open');
+                    const otherIcon = openContent.previousElementSibling.querySelector('.icon');
+                    if (otherIcon) otherIcon.classList.remove('open');
                 }
             });
-            if (!isOpen || content.style.maxHeight === '0px') {
-                content.style.maxHeight = content.scrollHeight + "px";
-                content.classList.add('open');
-                icon.classList.add('open');
+
+            // Ouvrir ou fermer la section courante
+            if (!isOpen) {
+                // Ensure the first tab is active when opening
+                const firstTab = content.querySelector('.interactive-tab');
+                 if (firstTab && !firstTab.classList.contains('active')) {
+                     showPanel({ currentTarget: firstTab }, firstTab.getAttribute('onclick').match(/showPanel\(event, '(.*?)'\)/)[1]);
+                 } else if (firstTab) {
+                    // If already active, ensure panel is displayed
+                     const activePanelId = firstTab.getAttribute('onclick').match(/showPanel\(event, '(.*?)'\)/)[1];
+                     const activePanel = document.getElementById(activePanelId);
+                     if (activePanel) activePanel.classList.add('active'); // Ensure it's active
+                 }
+                 // Set max-height after potentially showing the panel
+                 // Use setTimeout to allow DOM update for scrollHeight calculation
+                 setTimeout(() => {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    content.classList.add('open');
+                    icon.classList.add('open');
+                 }, 0);
             } else {
                 content.style.maxHeight = null;
                 content.classList.remove('open');
@@ -405,46 +543,66 @@
             }
         }
 
-        function showPanel(event, panelId) {
+
+       function showPanel(event, panelId) {
             const button = event.currentTarget;
             const cardContent = button.closest('.infographic-content');
+            // Hide all panels in the current card
             cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+             // Deactivate all tabs in the current card
             cardContent.querySelectorAll('.interactive-tab').forEach(b => {
                 b.classList.remove('active');
                 b.style.backgroundColor = 'var(--bleu-moyen)';
                 b.style.borderColor = 'var(--bleu-moyen)';
             });
-            document.getElementById(panelId).classList.add('active');
+            // Activate the target panel and tab
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
             button.classList.add('active');
-            const activeColor = {
-                'collecte': 'var(--bleu-clair)', 'prio': 'var(--orange)', 'trans': 'var(--vert)'
-            }[panelId.split('-')[0]];
+            
+            // Set active color based on panel prefix
+             const panelPrefix = panelId.split('-')[0];
+             let activeColor;
+             switch (panelPrefix) {
+                case 'collecte': activeColor = 'var(--bleu-clair)'; break;
+                case 'prio': activeColor = 'var(--orange)'; break;
+                case 'trans': activeColor = 'var(--vert)'; break;
+                default: activeColor = 'var(--bleu-moyen)';
+            }
             button.style.backgroundColor = activeColor;
             button.style.borderColor = activeColor;
 
-            const content = button.closest('.infographic-content');
-            if(content.style.maxHeight) {
-                 content.style.maxHeight = content.scrollHeight + "px";
+            // Recalculate scrollHeight for the parent content if it's open
+            if(cardContent.classList.contains('open')) {
+                 setTimeout(() => {
+                    if (targetPanel) {
+                       // Get height of tab controls section + target panel + some padding
+                       const tabControlsHeight = cardContent.querySelector('.flex-wrap.gap-2')?.offsetHeight || 50;
+                       const panelHeight = targetPanel.scrollHeight;
+                       const extraPadding = 30; // Extra space
+                       cardContent.style.maxHeight = (tabControlsHeight + panelHeight + extraPadding) + "px";
+                    } else {
+                        cardContent.style.maxHeight = '500px'; // Fallback
+                    }
+                 }, 50); // Delay allows panel to render
             }
         }
         
-        function checkClassement() {
-            const feedback = document.getElementById('classement-feedback');
-            feedback.innerHTML = `<strong>Exemple d'arborescence :</strong><br>
-            /PAIE<br>
-            &nbsp;&nbsp; L /2025 (Année)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp; L /01_Janvier (Mois)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L /Elements_Variables<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L /Bulletins_Salaires<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L /DSN<br>
-            &nbsp;&nbsp; L /DOSSIERS_SALARIES<br>
-            &nbsp;&nbsp;&nbsp;&nbsp; L /DUPONT_Jean (Nom_Prénom)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L /Contrat_Avenants<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L /Absences_Justificatifs`;
-            feedback.className = 'quiz-feedback feedback-correct';
+        function checkCollecteAtelier() {
+            const feedback = document.getElementById('collecte-feedback');
+            feedback.innerHTML = `<strong>Exemple de Démarche :</strong><br>
+            1. <strong>Qualifier la Source :</strong> Forum non officiel = Niveau 3 (faible fiabilité). Information à prendre avec d'extrêmes précautions.<br>
+            2. <strong>Rechercher sur Sources Officielles (Niveau 1) :</strong> Consulter immédiatement Legifrance, le site de l'URSSAF et le BOSS pour trouver une trace de cette nouvelle exonération (texte de loi, décret, circulaire).<br>
+            3. <strong>Consulter Sources Spécialisées (Niveau 2) :</strong> Vérifier sur des sites d'actualité juridique/paie reconnus ou dans des revues spécialisées.<br>
+            4. <strong>Corroborer :</strong> Si l'information est confirmée par une source officielle (Niveau 1), elle est valide. Si elle n'est trouvée nulle part ailleurs, la considérer comme fausse ou non applicable pour l'instant.<br>
+            5. <strong>Action :</strong> Ne PAS appliquer l'exonération tant qu'elle n'est pas confirmée par une source officielle. Informer éventuellement sa hiérarchie de la rumeur et du résultat des vérifications.`;
+            feedback.className = 'quiz-feedback feedback-correct'; // Utilise le style correct pour l'affichage
         }
 
         function checkQuiz(button, questions) {
+            let allCorrect = true;
             questions.forEach(q => {
                 const radios = document.getElementsByName(q.name);
                 const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
@@ -453,21 +611,58 @@
                     if (radio.checked) { selectedValue = radio.value; break; }
                 }
                 
+                feedbackDiv.style.display = 'block'; // Rendre visible
+
                 if (!selectedValue) {
                      feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
                      feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     allCorrect = false;
                      return;
                 }
 
                 if (selectedValue === q.answer) {
-                    feedbackDiv.textContent = 'Correct ! ✨ Vous maîtrisez le sujet.';
+                    feedbackDiv.textContent = 'Correct ! ✨ Vous maîtrisez ce concept.';
                     feedbackDiv.className = 'quiz-feedback feedback-correct';
                 } else {
-                    feedbackDiv.textContent = 'Incorrect. Revoyez ce point, il est essentiel !';
+                    feedbackDiv.textContent = 'Incorrect. Revoyez ce point pour renforcer votre expertise.';
                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     allCorrect = false;
                 }
             });
+             // Ajuster la hauteur de la section si elle est ouverte après affichage du feedback
+            const contentSection = button.closest('.infographic-content');
+            if (contentSection && contentSection.classList.contains('open')) {
+                 setTimeout(() => {
+                    contentSection.style.maxHeight = contentSection.scrollHeight + "px";
+                 }, 50); // Petit délai pour laisser le feedback s'afficher
+            }
         }
+
+         // Initialisation pour s'assurer que le premier onglet est actif au chargement si besoin
+         document.addEventListener('DOMContentLoaded', () => {
+             document.querySelectorAll('.infographic-content').forEach(content => {
+                 const firstTab = content.querySelector('.interactive-tab');
+                 if (firstTab) {
+                     const panelId = firstTab.getAttribute('onclick').match(/showPanel\(event, '(.*?)'\)/)[1];
+                     const panel = document.getElementById(panelId);
+                     if (panel && firstTab.classList.contains('active')) {
+                         panel.classList.add('active');
+                     }
+                 }
+             });
+             // S'assurer que le quiz final est ouvert par défaut si nécessaire
+             // Correction: Utilisation de l'ID ajouté à la carte du quiz final
+             const finalQuizCard = document.getElementById('final-quiz-card');
+              if (finalQuizCard) {
+                 const finalQuizContent = finalQuizCard.querySelector('.infographic-content');
+                  if (finalQuizContent && finalQuizContent.classList.contains('open')) {
+                      setTimeout(() => { // Ensure height calculation after potential rendering delays
+                         finalQuizContent.style.maxHeight = finalQuizContent.scrollHeight + "px";
+                     }, 100);
+                  }
+             }
+         });
+
     </script>
 
 </body>
